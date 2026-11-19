@@ -99,6 +99,9 @@ in {
     systemd.services.tailscale-transport-layer-offloads = mkIf cfg.enableExitNode {
       description = "better performance for tailscale exit nodes";
       after = ["network.target"];
+      wantedBy = ["tailscaled.service"];
+      before = ["tailscaled.service"];
+
       serviceConfig = {
         Type = "oneshot";
         ExecStart =
@@ -112,7 +115,6 @@ in {
           ''
           |> getExe;
       };
-      wantedBy = ["default.target"];
     };
 
     home-manager.sharedModules = mkIf cfg.tailray.enable [
