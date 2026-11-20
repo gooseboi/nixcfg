@@ -175,6 +175,7 @@ in {
     environment.systemPackages = with pkgs;
       [
         nh
+        dix # nh requires it to generate diffs
         nix-tree
       ]
       ++ (lists.optionals cfg.desktopInstall [
