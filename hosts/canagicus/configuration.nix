@@ -61,6 +61,7 @@
     };
   };
   networking = {
+    useNetworkd = true;
     useDHCP = true;
     interfaces.enig0.useDHCP = true;
     domain = "gooseman.net";

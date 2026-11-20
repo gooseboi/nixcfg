@@ -82,7 +82,6 @@ in {
     };
 
     networking = {
-      useNetworkd = true;
       firewall = {
         checkReversePath = "loose";
         trustedInterfaces = [cfg.interfaceName];

@@ -48,6 +48,7 @@
   };
 
   networking = {
+    useNetworkd = true;
     useDHCP = true;
     domain = "gooseman.net";
   };
