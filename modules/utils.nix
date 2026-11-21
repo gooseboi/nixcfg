@@ -156,6 +156,7 @@ in {
         wl-clipboard
         xdg-ninja
         yt-dlp
+        zapfast
         zen-browser
 
         # Hardware
