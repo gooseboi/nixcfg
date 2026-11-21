@@ -147,6 +147,7 @@ in {
         restic
         rust-stakeholder
         scrcpy
+        seahorse
         thunar
         thunderbird
         typos

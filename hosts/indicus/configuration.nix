@@ -60,6 +60,8 @@
     zsh.enableUserShell = true;
   };
 
+  services.oo7.enable = true;
+
   services.auto-cpufreq.enable = true;
   services.thermald.enable = true;
 
