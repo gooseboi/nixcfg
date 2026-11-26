@@ -3,15 +3,23 @@
   pkgs,
   ...
 }: let
+  inherit
+    (lib)
+    getExe
+    mkIf
+    ;
+
   user = "terragreg";
   group = "terragreg";
 
   java = pkgs.temurin-jre-bin-21;
 
   serviceDirName = "terragreg";
-  serviceDir = "/var/lib/${serviceDirName}";
+  serviceDir = "/var/lib/mc/${serviceDirName}";
+
+  enable = true;
 in {
-  config = {
+  config = mkIf enable {
     users = {
       users = {
         ${user} = {
@@ -49,7 +57,7 @@ in {
                 nogui
               '';
           }
-          |> lib.getExe;
+          |> getExe;
 
         User = user;
         Group = group;

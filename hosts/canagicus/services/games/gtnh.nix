@@ -3,6 +3,12 @@
   pkgs,
   ...
 }: let
+  inherit
+    (lib)
+    getExe
+    mkIf
+    ;
+
   version = "2.8.4";
 
   serverZip = pkgs.fetchzip {
@@ -57,9 +63,11 @@
   java = pkgs.temurin-jre-bin-21;
 
   serviceDirName = "gtnh";
-  serviceDir = "/var/lib/${serviceDirName}";
+  serviceDir = "/var/lib/mc/${serviceDirName}";
+
+  enable = true;
 in {
-  config = {
+  config = mkIf enable {
     users = {
       users = {
         ${user} = {
@@ -103,12 +111,12 @@ in {
 
             cd ${serviceDir}
 
-            ${lib.getExe java} --class-path ${serverDeps} \
+            ${getExe java} --class-path ${serverDeps} \
             @${serverDeps}/java9args.txt \
             -jar ${serverDeps}/lwjgl3ify-forgePatches.jar \
             nogui
           ''
-          |> lib.getExe;
+          |> getExe;
 
         User = user;
         Group = group;
