@@ -5,10 +5,22 @@
 }: let
   inherit
     (lib)
+    mkConst
     mkIf
     ;
+
+  port = 8384;
+  listenAddress = "127.0.0.1";
+
+  inherit (config.services.syncthing) enable;
 in {
-  config = mkIf config.services.syncthing.enable {
+  options.chonkos.services.prometheus.exporters.syncthing = {
+    enable = mkConst enable;
+    listenAddress = mkConst listenAddress;
+    port = mkConst port;
+  };
+
+  config = mkIf enable {
     systemd.services = {
       syncthing = {
         environment.STNODEFAULTFOLDER = "true";
@@ -32,6 +44,8 @@ in {
 
     services.syncthing = {
       user = config.chonkos.user;
+
+      guiAddress = "${listenAddress}:${toString port}";
 
       overrideDevices = true;
       overrideFolders = true;

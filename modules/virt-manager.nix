@@ -23,6 +23,8 @@ in {
     };
     users.groups.libvirtd.members = [config.chonkos.user];
 
+    services.prometheus.exporters.libvirt.enable = true;
+
     virtualisation.spiceUSBRedirection.enable = true;
 
     home-manager = {
