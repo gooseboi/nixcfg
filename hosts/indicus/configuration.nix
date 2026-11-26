@@ -58,6 +58,11 @@
     nushell.enable = true;
     virt-manager.enable = true;
     zsh.enableUserShell = true;
+
+    services.prometheus = {
+      collector = true;
+      nodeExporter = true;
+    };
   };
 
   services.oo7.enable = true;
