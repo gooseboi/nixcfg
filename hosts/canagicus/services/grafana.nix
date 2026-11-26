@@ -35,6 +35,29 @@ in {
       };
     };
 
+    chonkos.services.prometheus.nodeExporter = true;
+    chonkos.services.prometheus.collector = true;
+    services.grafana.provision.datasources.settings = {
+      datasources = [
+        {
+          name = "Prometheus";
+          type = "prometheus";
+          url = "http://127.0.0.1:${toString config.services.prometheus.port}";
+          isDefault = true;
+          editable = false;
+
+          orgId = 1;
+        }
+      ];
+
+      deleteDatasources = [
+        {
+          name = "Prometheus";
+          orgId = 1;
+        }
+      ];
+    };
+
     services.grafana = {
       inherit enable;
       inherit package;
